@@ -1,5 +1,5 @@
 <div class="wow animated fadeIn" data-wow-delay=".15s">
-  <a href="{{ post.url | prepend: site.baseurl }}" class="project card text-dark">
+  <a href="{% if post.redirect_to %}{{ post.redirect_to }}{% else %}{{ post.url | prepend: site.baseurl }}{% endif %}" class="project card text-dark">
     {%- if post.image -%}
       {% assign image = post.image %}
     {% else %}
